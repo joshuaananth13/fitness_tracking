@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joshua Fitness Plan</title>
+<link rel="stylesheet" href="dashboard.css" />
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f5f5, #dfe6e9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .dashboard-container {
+    max-width: 700px;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  .dashboard-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2d3436;
+  }
+  .meal-group {
+    margin-bottom: 20px;
+  }
+  .meal-label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    color: #0984e3;
+  }
+  .meal-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .meal-item input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #0984e3;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button[type="submit"]:hover {
+    background: #074f86;
+  }
+  #summary {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #444;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #000; /* ✅ Text is black now */
+    font-weight: bold;
+    line-height: 1.6;
+  }
+  #summary h2 {
+    margin-top: 0;
+    color: #2d3436;
+    font-size: 20px;
+    text-align: center;
+  }
+  #warnings {
+    margin-top: 10px;
+    color: red;
+    font-weight: bold;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Dashboard Title -->
+    <h1 class="dashboard-title">JOSHUA FITNESS PLAN</h1>
+
+    <form class="meal-form" action="#" method="POST">
+      <h2>Enter Your Meals</h2>
+      
+      <!-- Breakfast Section -->
+      <div class="meal-group">
+        <label class="meal-label">Breakfast</label>
+        <div class="meal-item">
+          <input type="text" name="breakfast1" placeholder="Breakfast Item 1" />
+          <input type="number" name="breakfast1_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="breakfast2" placeholder="Breakfast Item 2" />
+          <input type="number" name="breakfast2_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="breakfast3" placeholder="Breakfast Item 3" />
+          <input type="number" name="breakfast3_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+      </div>
+
+      <!-- Lunch Section -->
+      <div class="meal-group">
+        <label class="meal-label">Lunch</label>
+        <div class="meal-item">
+          <input type="text" name="lunch1" placeholder="Lunch Item 1" />
+          <input type="number" name="lunch1_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="lunch2" placeholder="Lunch Item 2" />
+          <input type="number" name="lunch2_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="lunch3" placeholder="Lunch Item 3" />
+          <input type="number" name="lunch3_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+      </div>
+
+      <!-- Dinner Section -->
+      <div class="meal-group">
+        <label class="meal-label">Dinner</label>
+        <div class="meal-item">
+          <input type="text" name="dinner1" placeholder="Dinner Item 1" />
+          <input type="number" name="dinner1_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="dinner2" placeholder="Dinner Item 2" />
+          <input type="number" name="dinner2_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="dinner3" placeholder="Dinner Item 3" />
+          <input type="number" name="dinner3_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+      </div>
+
+      <!-- Snacks Section -->
+      <div class="meal-group">
+        <label class="meal-label">Snacks</label>
+        <div class="meal-item">
+          <input type="text" name="snack1" placeholder="Snack Item 1" />
+          <input type="number" name="snack1_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="snack2" placeholder="Snack Item 2" />
+          <input type="number" name="snack2_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+        <div class="meal-item">
+          <input type="text" name="snack3" placeholder="Snack Item 3" />
+          <input type="number" name="snack3_qty" placeholder="Quantity / Grams" min="1" />
+        </div>
+      </div>
+
+      <button type="submit">Calculate</button>
+    </form>
+
+    <!-- Nutrition Summary -->
+    <div id="summary">
+      <h2>Daily Nutrition Summary</h2>
+      <p><b>Total Calories:</b> 0 kcal</p>
+      <p><b>Protein:</b> 0 g</p>
+      <p><b>Carbs:</b> 0 g</p>
+      <p><b>Fat:</b> 0 g</p>
+    </div>
+
+    <!-- Warnings Section -->
+    <div id="warnings"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
